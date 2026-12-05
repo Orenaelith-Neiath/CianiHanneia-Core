@@ -26,6 +26,7 @@ class GenerationRequest(BaseModel):
     messages: tuple[ChatMessage, ...] = Field(min_length=1)
     max_tokens: int = Field(default=256, gt=0)
     temperature: float = Field(default=0.7, ge=0, le=2)
+    thinking: bool = False
 
 
 class GenerationResult(BaseModel):

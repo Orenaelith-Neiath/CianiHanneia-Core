@@ -1,4 +1,5 @@
 import asyncio
+import json
 
 import httpx
 import pytest
@@ -42,3 +43,14 @@ def test_unexpected_body_becomes_inference_error():
     client = make_client(lambda request: httpx.Response(200, json={"otra": "cosa"}))
     with pytest.raises(InferenceError):
         asyncio.run(client.generate(REQUEST))
+
+
+def test_thinking_is_disabled_by_default():
+    sent = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.update(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    asyncio.run(make_client(handler).generate(REQUEST))
+    assert sent["chat_template_kwargs"] == {"enable_thinking": False}

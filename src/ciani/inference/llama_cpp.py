@@ -30,6 +30,7 @@ class LlamaCppClient:
             "max_tokens": request.max_tokens,
             "temperature": request.temperature,
             "stream": False,
+            "chat_template_kwargs": {"enable_thinking": request.thinking},
         }
         try:
             response = await self._http.post("/v1/chat/completions", json=payload)
