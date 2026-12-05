@@ -1,0 +1,1 @@
+"""CianiHanneia-Core: backend lógico de las IAs Ciani."""
