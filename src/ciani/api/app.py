@@ -7,6 +7,7 @@ from ciani.api.routes import router
 from ciani.config.settings import Settings
 from ciani.conversation import ConversationService
 from ciani.errors import InferenceError
+from ciani.identity import builtin_identities
 from ciani.inference import LlamaCppClient
 
 
@@ -17,7 +18,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         client = LlamaCppClient(settings.inference)
-        app.state.conversation_service = ConversationService(client)
+        app.state.conversation_service = ConversationService(
+            client, builtin_identities()
+        )
         yield
         await client.aclose()
 

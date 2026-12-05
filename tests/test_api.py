@@ -4,6 +4,7 @@ from ciani.api.app import create_app
 from ciani.api.routes import get_conversation_service
 from ciani.conversation import ConversationService
 from ciani.errors import InferenceError
+from ciani.identity import builtin_identities
 from ciani.inference import GenerationRequest, GenerationResult
 
 
@@ -20,7 +21,7 @@ class FailingGenerator:
 def make_client(generator) -> TestClient:
     app = create_app()
     app.dependency_overrides[get_conversation_service] = lambda: ConversationService(
-        generator
+        generator, builtin_identities()
     )
     return TestClient(app)
 
